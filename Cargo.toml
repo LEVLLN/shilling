@@ -1,13 +1,13 @@
 [package]
 name = "shilling"
-version = "0.2.1"
+version = "0.2.3"
 edition = "2024"
+rust-version = "1.85"
 authors = ["Lev Kudryashov <lev.kudryashov1994@gmail.com>"]
 description = "Typed Telegram Bot API client with long-polling, retries, and structured updates. Named after Pavel L. Schilling, inventor of the first electromagnetic telegraph (1832)."
 license = "MIT"
 readme = "README.md"
 repository = "https://github.com/LEVLLN/shilling"
-homepage = "https://github.com/LEVLLN/shilling"
 keywords = ["telegram", "bot", "long-polling", "async", "api"]
 categories = ["api-bindings", "asynchronous"]
 exclude = [".github/*", "src/snapshots/*"]
@@ -15,18 +15,20 @@ documentation = "https://docs.rs/shilling"
 
 [dependencies]
 once_cell = "1.21.4"
-rand = "0.10.1"
-reqwest = {version="0.13.3", features=["json"]}
-serde = {version="1.0.228", features=["derive"]}
-serde_json = "1.0.149"
-thiserror = "2.0.18"
-tokio = { version = "1.52.3", features = ["rt-multi-thread", "macros"] }
-tracing = "0.1.44"
-url = "2.5.8"
+rand = "0.10.5"
+reqwest = {version="0.13.5", features=["json"]}
+serde = {version="1.0.230", features=["derive"]}
+serde_json = "1.0.157"
+thiserror = "2.0.21"
+tokio = { version = "1.54.2", features = ["rt-multi-thread", "macros"] }
+tracing = "0.1.45"
+url = "2.5.9"
 
 [dev-dependencies]
-insta = { version = "1.47.2", features = ["redactions", "yaml"] }
-rstest = "0.26.1"
+insta = { version = "1.49.0", features = ["redactions", "yaml"] }
+# Keep insta's pest dependency compatible with Rust 1.85: newer psm pulls in ar_archive_writer with let chains.
+psm = "=0.1.28"
+rstest = "0.29.1"
 
 [lints.rust]
 warnings = "deny"
